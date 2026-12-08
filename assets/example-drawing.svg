@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="none" stroke="#111">
+  <title>Example drawing: flanged bush FB-1001 rev B (illustration only)</title>
+  <rect x="0" y="0" width="1200" height="850" fill="#fff" stroke="none"/>
+  <rect x="25" y="25" width="1150" height="800" stroke-width="2"/>
+  <!-- zone ticks: 8 columns x 6 rows -->
+  <g stroke-width="1.5">
+    <path d="M168.75 25v14M312.5 25v14M456.25 25v14M600 25v14M743.75 25v14M887.5 25v14M1031.25 25v14"/>
+    <path d="M168.75 811v14M312.5 811v14M456.25 811v14M600 811v14M743.75 811v14M887.5 811v14M1031.25 811v14"/>
+    <path d="M25 158.3h14M25 291.7h14M25 425h14M25 558.3h14M25 691.7h14"/>
+    <path d="M1161 158.3h14M1161 291.7h14M1161 425h14M1161 558.3h14M1161 691.7h14"/>
+  </g>
+  <!-- part: flange 10 x Ø50, body 50 x Ø40, bore Ø20 thru (scale 6 px/mm) -->
+  <g stroke-width="3" fill="#f3f4f6">
+    <path d="M260 250h-60v300h60v-30h300v-240h-300z"/>
+  </g>
+  <path d="M200 340h360M200 460h360" stroke-width="2" stroke-dasharray="14 8"/>
+  <path d="M170 400h420" stroke-width="1" stroke-dasharray="30 6 4 6"/>
+  <!-- dimensions -->
+  <g stroke-width="1.2">
+    <path d="M200 560v90M560 530v120M200 640h360"/>
+    <path d="M200 240v-50M260 240v-50M200 200h60"/>
+    <path d="M190 250h-70M190 550h-70M130 250v300"/>
+    <path d="M570 280h90M570 520h90M650 280v240"/>
+    <path d="M430 400l150 -170h70"/>
+    <path d="M200 250l-40 -40h-70"/>
+  </g>
+  <g fill="#111" stroke="none">
+    <text x="330" y="632">60 ±0.1</text>
+    <text x="200" y="182">10 ±0.05</text>
+    <text x="40" y="405">Ø50 ±0.1</text>
+    <text x="662" y="405">Ø40 0/-0.025</text>
+    <text x="652" y="236">Ø20 +0.021/0 THRU</text>
+    <text x="60" y="203">1×45° TYP</text>
+    <text x="395" y="268">Ra 1.6 MAX</text>
+  </g>
+  <!-- runout feature control frame -->
+  <g stroke-width="1.5">
+    <rect x="380" y="690" width="170" height="36"/>
+    <path d="M420 690v36M500 690v36"/>
+    <path d="M520 508v182"/>
+  </g>
+  <g fill="#111" stroke="none">
+    <text x="390" y="715">↗</text><text x="430" y="715">0.02</text><text x="515" y="715">A</text>
+  </g>
+  <g stroke-width="1.5"><rect x="140" y="660" width="34" height="34"/><path d="M157 694v20"/></g>
+  <text x="149" y="684" fill="#111" stroke="none">A</text>
+  <!-- notes + title block -->
+  <g fill="#111" stroke="none" font-size="16">
+    <text x="60" y="760">NOTES:</text>
+    <text x="60" y="782">1. MATERIAL: AS PER PURCHASE ORDER.</text>
+    <text x="60" y="804">2. BREAK ALL SHARP EDGES.</text>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="780" y="690" width="395" height="135"/>
+    <path d="M780 735h395M780 780h395M980 735v90"/>
+  </g>
+  <g fill="#111" stroke="none" font-size="16">
+    <text x="795" y="720" font-size="20" font-weight="bold">FLANGED BUSH — EXAMPLE ONLY</text>
+    <text x="795" y="763">DWG FB-1001</text><text x="995" y="763">REV B</text>
+    <text x="795" y="808">UNITS: mm</text><text x="995" y="808">SHEET 1 OF 1</text>
+  </g>
+</svg>

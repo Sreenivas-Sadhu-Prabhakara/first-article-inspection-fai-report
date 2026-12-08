@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>First Article Inspection (FAI) report builder · Open MSME</title>
+  <meta name="description" content="Balloon the drawing, enter nominal, tolerance and measured values, get an automatic pass/fail per characteristic, and print an AS9102-style first article inspection report — free, in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="First Article Inspection (FAI) report builder · Open MSME">
+  <meta property="og:description" content="Ballooned drawing, exact tolerance checks and a clean AS9102-style FAIR you can save as PDF.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">FAI report</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Manufacturing · India &amp; Philippines</div>
+        <h1>First Article Inspection report builder</h1>
+        <p class="lede">Balloon the drawing, enter each characteristic's requirement and measured values, get an exact pass/fail per characteristic, and print a clean AS9102-style first article inspection report (FAIR) — without hand-numbering balloons in a spreadsheet.</p>
+        <div class="who">
+          <span class="pill">Precision job shops</span>
+          <span class="pill reg">AS9102-style Forms 1 · 2 · 3</span>
+          <span class="pill">Runs in your browser · no upload</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="btnrow toolbar">
+        <button class="btn ghost" id="b-example" type="button">Load example</button>
+        <button class="btn ghost" id="b-new" type="button">New report</button>
+        <button class="btn ghost" id="b-import" type="button">Open saved report…</button>
+        <input type="file" id="f-import" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">
+        <button class="btn ghost" id="b-json" type="button">Save report file (.json)</button>
+        <button class="btn ghost" id="b-csv" type="button">Export Form 3 (.csv)</button>
+        <button class="btn primary" id="b-print" type="button">Print / Save PDF</button>
+      </div>
+      <p class="fine" id="storage-note" role="status"></p>
+
+      <!-- Form 1 -->
+      <section class="card block">
+        <h2>Form 1 · Part number accountability</h2>
+        <div class="hgrid">
+          <div class="field"><label for="h-partNumber">Part number</label><input type="text" id="h-partNumber" data-h="partNumber"></div>
+          <div class="field"><label for="h-partName">Part name</label><input type="text" id="h-partName" data-h="partName"></div>
+          <div class="field"><label for="h-serialNumber">Serial number</label><input type="text" id="h-serialNumber" data-h="serialNumber"></div>
+          <div class="field"><label for="h-reportNumber">FAI report number</label><input type="text" id="h-reportNumber" data-h="reportNumber"></div>
+          <div class="field"><label for="h-partRev">Part revision</label><input type="text" id="h-partRev" data-h="partRev"></div>
+          <div class="field"><label for="h-drawingNumber">Drawing number</label><input type="text" id="h-drawingNumber" data-h="drawingNumber"></div>
+          <div class="field"><label for="h-drawingRev">Drawing revision</label><input type="text" id="h-drawingRev" data-h="drawingRev"></div>
+          <div class="field"><label for="h-additionalChanges">Additional changes <span class="hint">ECNs, deviations</span></label><input type="text" id="h-additionalChanges" data-h="additionalChanges"></div>
+          <div class="field"><label for="h-processRef">Manufacturing process reference <span class="hint">router / traveller</span></label><input type="text" id="h-processRef" data-h="processRef"></div>
+          <div class="field"><label for="h-orgName">Organization name</label><input type="text" id="h-orgName" data-h="orgName"></div>
+          <div class="field"><label for="h-supplierCode">Supplier code</label><input type="text" id="h-supplierCode" data-h="supplierCode"></div>
+          <div class="field"><label for="h-poNumber">Purchase order number</label><input type="text" id="h-poNumber" data-h="poNumber"></div>
+          <div class="field"><label for="h-customer">Customer</label><input type="text" id="h-customer" data-h="customer"></div>
+          <div class="field"><label for="h-detailAssembly">Detail or assembly</label>
+            <select id="h-detailAssembly" data-h="detailAssembly"><option value="detail">Detail</option><option value="assembly">Assembly</option></select></div>
+          <div class="field"><label for="h-faiType">FAI type</label>
+            <select id="h-faiType" data-h="faiType"><option value="full">Full FAI</option><option value="partial">Partial FAI</option></select></div>
+          <div class="field"><label for="h-units">Drawing units</label>
+            <select id="h-units" data-h="units"><option value="mm">mm</option><option value="in">inch</option></select></div>
+          <div class="field wide" id="partial-wrap"><label for="h-partialReason">Reason for partial FAI <span class="hint">baseline part number / revision and what changed</span></label><input type="text" id="h-partialReason" data-h="partialReason"></div>
+          <div class="field"><label for="h-preparedBy">Prepared by</label><input type="text" id="h-preparedBy" data-h="preparedBy"></div>
+          <div class="field"><label for="h-preparedDate">Date</label><input type="text" id="h-preparedDate" data-h="preparedDate" placeholder="YYYY-MM-DD"></div>
+          <div class="field"><label for="h-approvedBy">Approved by</label><input type="text" id="h-approvedBy" data-h="approvedBy"></div>
+          <div class="field"><label for="h-approvedDate">Date</label><input type="text" id="h-approvedDate" data-h="approvedDate" placeholder="YYYY-MM-DD"></div>
+        </div>
+      </section>
+
+      <!-- Drawing -->
+      <section class="card block">
+        <div class="cardhead">
+          <h2>Drawing &amp; balloons</h2>
+          <div class="seg" role="group" aria-label="Drawing mode">
+            <button type="button" id="m-place" aria-pressed="true">Click to add balloon</button>
+            <button type="button" id="m-move" aria-pressed="false">Select / drag</button>
+          </div>
+        </div>
+        <div class="sheetbar">
+          <div class="field"><label for="s-select">Sheet</label><select id="s-select"></select></div>
+          <div class="field"><label for="s-name">Sheet name</label><input type="text" id="s-name"></div>
+          <div class="field"><label>&nbsp;</label>
+            <div class="btnrow tight">
+              <button class="btn ghost" id="s-load" type="button">Load drawing image…</button>
+              <input type="file" id="f-img" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" class="sr" tabindex="-1" aria-hidden="true">
+              <button class="btn ghost" id="s-add" type="button">Add sheet</button>
+              <button class="btn ghost" id="s-remove" type="button">Remove sheet</button>
+            </div>
+          </div>
+        </div>
+        <details class="assumptions gridcfg">
+          <summary>Zone grid (for automatic reference locations)</summary>
+          <div class="row4">
+            <div class="field"><label for="g-cols">Columns <span class="hint">numbers</span></label><input type="number" id="g-cols" min="1" max="99" step="1"></div>
+            <div class="field"><label for="g-rows">Rows <span class="hint">letters</span></label><input type="number" id="g-rows" min="1" max="24" step="1"></div>
+            <div class="field"><label for="g-numFrom">Number 1 is at</label><select id="g-numFrom"><option value="left">left</option><option value="right">right</option></select></div>
+            <div class="field"><label for="g-letterFrom">Letter A is at</label><select id="g-letterFrom"><option value="top">top</option><option value="bottom">bottom</option></select></div>
+          </div>
+          <label class="check"><input type="checkbox" id="g-show" checked> Show zone grid on the drawing</label>
+          <p class="fine">Match your drawing's border. Letters skip I and O. A zone typed in the table overrides the automatic one.</p>
+        </details>
+        <div class="stage" id="stage" tabindex="-1">
+          <img id="stage-img" alt="Drawing sheet">
+          <div class="stage-empty" id="stage-empty">No drawing on this sheet yet — use <b>Load drawing image…</b> (PNG, JPG or SVG; export PDF drawings to an image first). You can still place balloons on the blank sheet.</div>
+          <div class="overlay" id="overlay"></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="b-renumber" type="button">Renumber in reading order</button>
+          <button class="btn ghost" id="b-addrow" type="button">Add characteristic without balloon</button>
+        </div>
+        <p class="fine">Renumbering orders balloons by sheet, then zone row top to bottom, then left to right. Arrow keys nudge a selected balloon.</p>
+      </section>
+
+      <!-- Form 3 -->
+      <section class="card block">
+        <div class="cardhead">
+          <h2>Form 3 · Characteristic accountability</h2>
+          <span class="fine" id="units-note"></span>
+        </div>
+        <div class="tablewrap">
+          <table class="breakdown chars">
+            <thead><tr>
+              <th scope="col">No.</th><th scope="col">Zone</th><th scope="col">Desig.</th><th scope="col">Characteristic</th>
+              <th scope="col">Requirement</th><th scope="col">Results</th><th scope="col">Status</th>
+              <th scope="col">Tooling</th><th scope="col">NCR no.</th><th scope="col">Comments</th><th scope="col"><span class="sr">Remove</span></th>
+            </tr></thead>
+            <tbody id="chars"></tbody>
+          </table>
+        </div>
+        <p class="fine">Results: one or more readings separated by commas or spaces — every reading must be inside the limits. Attribute checks take Accept or Reject.</p>
+      </section>
+
+      <!-- Form 2 -->
+      <section class="card block">
+        <div class="cardhead">
+          <h2>Form 2 · Product accountability</h2>
+          <button class="btn ghost" id="b-addprod" type="button">Add row</button>
+        </div>
+        <div class="tablewrap">
+          <table class="breakdown prods">
+            <thead><tr>
+              <th scope="col">Type</th><th scope="col">Material / process / test</th><th scope="col">Specification no.</th>
+              <th scope="col">Code / grade</th><th scope="col">Supplier</th><th scope="col">Customer approval verified</th>
+              <th scope="col">Certificate / report no.</th><th scope="col"><span class="sr">Remove</span></th>
+            </tr></thead>
+            <tbody id="prods"></tbody>
+          </table>
+        </div>
+        <p class="fine" id="prods-empty">Raw material, special processes (heat treatment, plating, NDT) and functional tests with their certificates.</p>
+      </section>
+
+      <!-- Summary -->
+      <section class="card block" aria-live="polite">
+        <h2>Report check</h2>
+        <div class="result-primary">
+          <div class="k">FAI result</div>
+          <div class="v" id="verdict">—</div>
+          <div class="sub" id="verdict-sub">—</div>
+        </div>
+        <ul class="issues" id="issues"></ul>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p><strong>Balloon the drawing.</strong> Load an image of each drawing sheet and click every dimension, note and specification on it. Each click drops a numbered balloon and adds a characteristic row; its reference location (zone) is worked out from the grid you set to match the drawing border.</p>
+        <p><strong>Enter the requirement</strong> the way the drawing states it — nominal ± tolerance, nominal with upper/lower deviations, min/max limits, a one-sided maximum (surface finish, geometric tolerance) or minimum, an attribute check, or a reference/basic dimension that is not inspected.</p>
+        <p><strong>Enter the readings.</strong> Every reading is compared with the limits <em>exactly</em> — values are held as whole numbers of millionths, so a reading of 10.05 on 10.00 ±0.05 passes and 10.051 fails, with no rounding surprises. A characteristic with several readings fails if any one of them is out.</p>
+        <p><strong>Check before you submit.</strong> The report check flags the things that get a FAIR bounced: duplicate or missing balloon numbers, blank requirements, readings that are not numbers, an out-of-tolerance result with no nonconformance number, and blank Form 1 fields.</p>
+        <p><strong>Print / Save PDF</strong> produces Forms 1, 2 and 3 plus every ballooned sheet. Use your browser's "Save as PDF" destination.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>The layout follows the three forms of SAE AS9102 (part number accountability; product accountability; characteristic accountability, verification and compatibility evaluation). It is "AS9102-style": it is not the SAE form itself, and your customer may require their own template or field numbering — check your customer's current requirements and the current revision of the standard.</p>
+          <p>For automotive PPAP work under IATF 16949, the same ballooned drawing and characteristic table serve as dimensional results; the customer's PPAP requirements decide the format and the sample size.</p>
+          <p>Limits are inclusive: a reading equal to a limit passes. Up to six decimal places are accepted; more is refused rather than rounded, because rounding can flip a verdict.</p>
+          <p>Everything stays in this browser (local storage). Drawing images that are too large for browser storage stay only until the tab is closed — save the report file to keep them.</p>
+        </details>
+
+        <div class="note">A tool to build and check the report — the inspection, the measurement method and the sign-off remain the responsibility of your quality function.</div>
+      </section>
+    </div>
+  </main>
+
+  <div id="printout" class="printout"></div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/first-article-inspection-fai-report">Source</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/fai.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
